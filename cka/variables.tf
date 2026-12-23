@@ -35,8 +35,6 @@ variable "vm_os" {
   }
 }
 
-
-
 variable "my_ip" {
   type        = string
   description = "Mon IPv4 publique"

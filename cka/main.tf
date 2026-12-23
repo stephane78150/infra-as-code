@@ -3,6 +3,14 @@ resource "azurerm_resource_group" "rg" {
   location = var.region
 }
 
+resource "azurerm_public_ip" "public_ip-vm0" {
+  name                = "public_ip-vm0"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  allocation_method   = "Static"
+  sku                 = "Standard"
+}
+
 resource "azurerm_network_interface" "nic" {
   count               = 3
   name                = "nic-vm${count.index}"
@@ -11,7 +19,7 @@ resource "azurerm_network_interface" "nic" {
 
   ip_configuration {
     name                          = "internal"
-    subnet_id                     = azurerm_subnet.subnet1.id
+    subnet_id                     = module.network.subnet_ids["subnet1"]
     private_ip_address_allocation = "Dynamic"
     public_ip_address_id          = count.index == 0 ? azurerm_public_ip.public_ip-vm0.id : null
   }
