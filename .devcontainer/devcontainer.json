@@ -1,0 +1,23 @@
+//devcontainer.json
+{
+  "name": "Infa as code dev",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  
+  "features": {
+      "ghcr.io/devcontainers/features/terraform:1": {
+
+      },
+      "ghcr.io/devcontainers/features/azure-cli:1": {
+        
+      }
+   },
+  // "customizations": {
+  //   "vscode": {
+  //     "settings": {},
+  //     "extensions": ["streetsidesoftware.code-spell-checker"]
+  //   }
+  // } 
+
+  "postCreateCommand": "echo 'alias tf=terraform' >> ~/.bashrc && terraform -install-autocomplete"
+  // "remoteUser": "root"
+}
